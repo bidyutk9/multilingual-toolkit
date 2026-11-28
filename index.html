@@ -2,149 +2,538 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Multilingual Toolkit - Write, transliterate and edit Assamese, Hindi and English text online.">
-  <meta name="theme-color" content="#6254d9">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Multilingual Toolkit | bidyutscreations</title>
+    <meta name="description" content="Multilingual Toolkit - A simple writing and language tool for English, Assamese and Hindi.">
+    <meta name="author" content="Bidyut">
+    <meta name="copyright" content="Copyright 2026 bidyutscreations">
 
-  <link rel="stylesheet" href="style.css">
+    <title>Multilingual Toolkit | bidyutscreations</title>
+
+    <!-- Website stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Assamese:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================
+           MULTILINGUAL TOOLKIT - PAGE SUPPORT
+        ===================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', 'Noto Sans Assamese',
+                         'Noto Sans Devanagari', sans-serif;
+        }
+
+        .site-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 6%;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-credit {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .language-control {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .language-control label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        #language {
+            padding: 10px 13px;
+            border: 1px solid #dedcf0;
+            border-radius: 9px;
+            background: white;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .hero {
+            padding: 45px 20px 30px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 800;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.7;
+            opacity: 0.75;
+        }
+
+        .workspace {
+            width: min(100% - 32px, 950px);
+            margin: 0 auto 50px;
+            padding: 25px;
+            border: 1px solid #e8e6f2;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 12px 35px rgba(40, 35, 90, 0.07);
+        }
+
+        .workspace-heading {
+            margin-bottom: 18px;
+        }
+
+        .workspace-heading h2 {
+            margin: 0 0 7px;
+            font-size: 22px;
+        }
+
+        .workspace-heading p {
+            margin: 0;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        #textInput {
+            display: block;
+            width: 100%;
+            min-height: 260px;
+            resize: vertical;
+            padding: 18px;
+            border: 1px solid #dedcf0;
+            border-radius: 12px;
+            outline: none;
+            background: #fff;
+            color: #25243a;
+            font-family: 'Inter', 'Noto Sans Assamese',
+                         'Noto Sans Devanagari', sans-serif;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        #textInput:focus {
+            border-color: #7162e8;
+            box-shadow: 0 0 0 3px rgba(113, 98, 232, 0.10);
+        }
+
+        #textInput::placeholder {
+            color: #aaa7b9;
+        }
+
+        .suggestions {
+            position: relative;
+            width: 100%;
+            max-height: 190px;
+            overflow-y: auto;
+            margin-top: 6px;
+            border: 1px solid #dedcf0;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 8px 22px rgba(45, 42, 100, 0.10);
+            z-index: 100;
+        }
+
+        .suggestions[hidden] {
+            display: none;
+        }
+
+        .suggestion-item {
+            display: block;
+            width: 100%;
+            padding: 11px 15px;
+            border: 0;
+            border-bottom: 1px solid #eeeeF5;
+            background: white;
+            color: #25243a;
+            text-align: left;
+            font: inherit;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: 0;
+        }
+
+        .suggestion-item:hover,
+        .suggestion-item.active {
+            background: #efedff;
+            color: #5546d8;
+        }
+
+        .suggestion-roman {
+            float: right;
+            color: #88869b;
+            font-size: 12px;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 20px 0 25px;
+        }
+
+        .counter-card {
+            padding: 15px 10px;
+            border: 1px solid #e8e6f2;
+            border-radius: 11px;
+            text-align: center;
+            background: #faf9ff;
+        }
+
+        .counter-card strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 23px;
+        }
+
+        .counter-card span {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .tools-heading {
+            margin: 22px 0 12px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tool-button {
+            padding: 11px 16px;
+            border: 1px solid #dedcf0;
+            border-radius: 9px;
+            background: white;
+            color: #35334b;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .tool-button:hover {
+            border-color: #7162e8;
+            background: #efedff;
+            color: #5546d8;
+        }
+
+        .tool-button.primary {
+            border-color: #6555dc;
+            background: #6555dc;
+            color: white;
+        }
+
+        .tool-button.primary:hover {
+            background: #5142c4;
+        }
+
+        #status {
+            min-height: 22px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #6555dc;
+        }
+
+        .site-footer {
+            padding: 25px 15px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.8;
+            opacity: 0.75;
+        }
+
+        .site-footer strong {
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .site-header {
+                align-items: flex-start;
+                padding: 16px;
+            }
+
+            .brand-name {
+                font-size: 18px;
+            }
+
+            .language-control {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+            .hero {
+                padding: 35px 18px 25px;
+            }
+
+            .workspace {
+                padding: 17px;
+            }
+
+            .counter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #textInput {
+                min-height: 220px;
+                font-size: 16px;
+            }
+
+            .tool-button {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header class="header">
-  <a href="#" class="logo">Multilingual <span>Toolkit</span></a>
+    <!-- =====================================
+         HEADER
+    ====================================== -->
 
-  <select id="language" aria-label="Select typing language">
-    <option value="en">English</option>
-    <option value="as">অসমীয়া</option>
-    <option value="hi">हिन्दी</option>
-  </select>
-</header>
+    <header class="site-header">
 
-<main>
+        <div class="brand">
+            <div class="brand-name">Multilingual Toolkit</div>
+            <div class="brand-credit">Created by Bidyut · bidyutscreations</div>
+        </div>
 
-  <section class="hero">
-    <span class="hero-icon">🌐</span>
-    <p class="eyebrow">YOUR MULTILINGUAL WRITING SPACE</p>
-    <h1>Write in Your Language</h1>
-    <p>
-      Type in English, Assamese or Hindi.
-      Choose your language and start writing.
-    </p>
-  </section>
+        <div class="language-control">
+            <label for="language">Language</label>
 
-  <section class="workspace">
+            <select id="language" aria-label="Select typing language">
+                <option value="en">English</option>
+                <option value="as">অসমীয়া</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+        </div>
 
-    <div class="section-title">
-      <h2 id="editorHeading">English Text Editor</h2>
-      <span class="live-label">● Live Counter</span>
-    </div>
+    </header>
 
-    <p id="typingHint" style="margin-bottom:12px;color:#77778b;font-size:13px;">
-      Type directly in English.
-    </p>
 
-    <textarea
-      id="textInput"
-      placeholder="Start typing here..."
-      spellcheck="false"
-      lang="en"
-    ></textarea>
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
 
-    <div class="stats">
-      <div class="stat">
-        <strong id="characters">0</strong>
-        <span>Characters</span>
-      </div>
+    <section class="hero">
 
-      <div class="stat">
-        <strong id="words">0</strong>
-        <span>Words</span>
-      </div>
+        <h1>Write Without Language Barriers</h1>
 
-      <div class="stat">
-        <strong id="sentences">0</strong>
-        <span>Sentences</span>
-      </div>
+        <p>
+            A simple multilingual writing toolkit for English,
+            Assamese and Hindi. Type, convert, edit, count,
+            copy and download your text in one place.
+        </p>
 
-      <div class="stat">
-        <strong id="paragraphs">0</strong>
-        <span>Paragraphs</span>
-      </div>
-    </div>
+    </section>
 
-    <div class="tools">
-      <h2>Text Tools</h2>
 
-      <div class="tool-grid">
+    <!-- =====================================
+         MAIN EDITOR
+    ====================================== -->
 
-        <button id="uppercase" class="tool-btn">
-          🔠 <span>UPPERCASE</span>
-        </button>
+    <main class="workspace">
 
-        <button id="lowercase" class="tool-btn">
-          🔡 <span>lowercase</span>
-        </button>
+        <div class="workspace-heading">
 
-        <button id="capitalize" class="tool-btn">
-          📝 <span>Capitalize</span>
-        </button>
+            <h2 id="editorHeading">Start Writing</h2>
 
-        <button id="cleanSpaces" class="tool-btn">
-          🧹 <span>Clean Extra Spaces</span>
-        </button>
+            <p id="typingHint">
+                Write your text here.
+            </p>
 
-        <button id="removeBlank" class="tool-btn">
-          📄 <span>Remove Blank Lines</span>
-        </button>
+        </div>
 
-        <button id="clearText" class="tool-btn danger">
-          🗑️ <span>Clear Text</span>
-        </button>
 
-      </div>
-    </div>
+        <!-- TEXT INPUT -->
 
-    <div class="actions">
-      <button id="copyText" class="primary-btn">
-        📋 Copy Text
-      </button>
+        <textarea
+            id="textInput"
+            placeholder="Start typing here..."
+            spellcheck="false"
+            aria-label="Text editor"
+        ></textarea>
 
-      <button id="downloadText" class="secondary-btn">
-        ⬇️ Download Text
-      </button>
-    </div>
 
-    <p id="status" role="status" aria-live="polite"></p>
+        <!-- LIVE SUGGESTIONS ARE CREATED BY JAVASCRIPT -->
 
-  </section>
+        <div
+            id="suggestions"
+            class="suggestions"
+            role="listbox"
+            aria-label="Word suggestions"
+            hidden
+        ></div>
 
-  <section class="info">
-    <h2>One Toolkit. Multiple Languages.</h2>
-    <p>
-      Write and edit English, Assamese and Hindi.
-      Use phonetic typing to enter Assamese and Hindi
-      with an English keyboard. Count words and characters,
-      clean your text, copy and download your work.
-    </p>
-  </section>
 
-</main>
+        <!-- =================================
+             TEXT COUNTERS
+        ================================== -->
 
-<footer>
-  <p>© 2026 <strong>bidyutscreations</strong>. All Rights Reserved.</p>
-  <p>Created with ❤️ by <strong>Bidyut</strong></p>
-  <p>Multilingual Toolkit</p>
-  <small>Your text is processed in your browser.</small>
-</footer>
+        <div class="counter-grid">
 
-<!-- Transliteration library -->
-<script src="https://cdn.jsdelivr.net/npm/@indic-transliteration/sanscript/sanscript.js"></script>
+            <div class="counter-card">
+                <strong id="characters">0</strong>
+                <span>Characters</span>
+            </div>
 
-<!-- Main application -->
-<script src="script.js"></script>
+            <div class="counter-card">
+                <strong id="words">0</strong>
+                <span>Words</span>
+            </div>
+
+            <div class="counter-card">
+                <strong id="sentences">0</strong>
+                <span>Sentences</span>
+            </div>
+
+            <div class="counter-card">
+                <strong id="paragraphs">0</strong>
+                <span>Paragraphs</span>
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             TEXT CASE TOOLS
+        ================================== -->
+
+        <div class="tools-heading">Text Case</div>
+
+        <div class="tools-grid">
+
+            <button type="button" class="tool-button" id="uppercase">
+                UPPERCASE
+            </button>
+
+            <button type="button" class="tool-button" id="lowercase">
+                lowercase
+            </button>
+
+            <button type="button" class="tool-button" id="capitalize">
+                Capitalize
+            </button>
+
+        </div>
+
+
+        <!-- =================================
+             TEXT CLEANING TOOLS
+        ================================== -->
+
+        <div class="tools-heading">Text Cleaning</div>
+
+        <div class="tools-grid">
+
+            <button type="button" class="tool-button" id="cleanSpaces">
+                Clean Extra Spaces
+            </button>
+
+            <button type="button" class="tool-button" id="removeBlank">
+                Remove Blank Lines
+            </button>
+
+            <button type="button" class="tool-button" id="clearText">
+                Clear Text
+            </button>
+
+        </div>
+
+
+        <!-- =================================
+             COPY AND DOWNLOAD
+        ================================== -->
+
+        <div class="tools-heading">Export Text</div>
+
+        <div class="tools-grid">
+
+            <button type="button" class="tool-button primary" id="copyText">
+                Copy Text
+            </button>
+
+            <button type="button" class="tool-button primary" id="downloadText">
+                Download Text
+            </button>
+
+        </div>
+
+
+        <!-- STATUS MESSAGE -->
+
+        <div id="status" role="status" aria-live="polite"></div>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="site-footer">
+
+        <div>
+            © 2026 <strong>bidyutscreations</strong>. All Rights Reserved.
+        </div>
+
+        <div>
+            Created with ❤️ by Bidyut
+        </div>
+
+        <div>
+            Multilingual Toolkit
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT LIBRARIES
+    ====================================== -->
+
+    <!-- Sanscript transliteration library -->
+    <script src="https://cdn.jsdelivr.net/npm/@indic-transliteration/sanscript/sanscript.js"></script>
+
+    <!-- Main website JavaScript -->
+    <script src="script.js"></script>
 
 </body>
 </html>
