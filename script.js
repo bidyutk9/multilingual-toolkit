@@ -1,291 +1,301 @@
 
 /* =========================================
-   ASSAMESE LANGUAGE TOOLKIT
-   Created by Bidyut | bidyutscreations
+   MULTILINGUAL TOOLKIT
+   Created by Bidyut
+   bidyutscreations
 ========================================= */
 
 const textInput = document.getElementById("textInput");
 const languageSelect = document.getElementById("language");
+
+const charactersEl = document.getElementById("characters");
+const wordsEl = document.getElementById("words");
+const sentencesEl = document.getElementById("sentences");
+const paragraphsEl = document.getElementById("paragraphs");
+
+const editorHeading = document.getElementById("editorHeading");
+const typingHint = document.getElementById("typingHint");
 const status = document.getElementById("status");
 
-const charactersCount = document.getElementById("characters");
-const wordsCount = document.getElementById("words");
-const sentencesCount = document.getElementById("sentences");
-const paragraphsCount = document.getElementById("paragraphs");
+const upperBtn = document.getElementById("uppercase");
+const lowerBtn = document.getElementById("lowercase");
+const capitalizeBtn = document.getElementById("capitalize");
 
-/* Interface translations */
+let currentLanguage = "en";
 
-const translations = {
+const languageSettings = {
   en: {
-    eyebrow: "YOUR MULTILINGUAL TEXT WORKSPACE",
-    heading: "Write. Edit. Perfect.",
-    subtitle: "A simple and powerful toolkit for Assamese, Hindi and English text.",
-    editorTitle: "Text Editor",
-    live: "● Live Counter",
-    placeholder: "Type or paste your Assamese, Hindi or English text here...",
-    characters: "Characters",
-    words: "Words",
-    sentences: "Sentences",
-    paragraphs: "Paragraphs",
-    toolsTitle: "Text Tools",
-    uppercase: "UPPERCASE",
-    lowercase: "lowercase",
-    capitalize: "Capitalize",
-    cleanSpaces: "Clean Extra Spaces",
-    removeBlank: "Remove Blank Lines",
-    clear: "Clear Text",
-    copy: "Copy Text",
-    download: "Download Text",
-    aboutTitle: "A Toolkit for Every Writer",
-    aboutText: "Write in your preferred language, clean your text and quickly check your word and character count. Your text stays in your browser.",
-    disclaimer: "Your text is processed locally in your browser.",
-    copied: "Text copied successfully!",
-    copyError: "Unable to copy. Please select and copy manually.",
-    downloaded: "Text downloaded successfully!",
-    cleared: "Text cleared.",
-    cleaned: "Extra spaces removed.",
-    blankRemoved: "Blank lines removed."
+    heading: "English Text Editor",
+    hint: "Type directly in English.",
+    placeholder: "Start typing in English..."
   },
-
-  hi: {
-    eyebrow: "आपका बहुभाषी टेक्स्ट वर्कस्पेस",
-    heading: "लिखें। संपादित करें। बेहतर बनाएं।",
-    subtitle: "असमिया, हिंदी और अंग्रेज़ी के लिए एक सरल और उपयोगी टूलकिट।",
-    editorTitle: "टेक्स्ट एडिटर",
-    live: "● लाइव काउंटर",
-    placeholder: "अपना असमिया, हिंदी या अंग्रेज़ी टेक्स्ट यहाँ लिखें या पेस्ट करें...",
-    characters: "अक्षर",
-    words: "शब्द",
-    sentences: "वाक्य",
-    paragraphs: "पैराग्राफ",
-    toolsTitle: "टेक्स्ट टूल्स",
-    uppercase: "बड़े अक्षर",
-    lowercase: "छोटे अक्षर",
-    capitalize: "पहला अक्षर बड़ा",
-    cleanSpaces: "अतिरिक्त स्पेस हटाएं",
-    removeBlank: "खाली लाइन हटाएं",
-    clear: "टेक्स्ट साफ करें",
-    copy: "कॉपी करें",
-    download: "डाउनलोड करें",
-    aboutTitle: "हर लेखक के लिए एक टूलकिट",
-    aboutText: "अपनी पसंदीदा भाषा में लिखें, टेक्स्ट साफ करें और शब्दों तथा अक्षरों की संख्या तुरंत जानें। आपका टेक्स्ट आपके ब्राउज़र में ही रहता है।",
-    disclaimer: "आपका टेक्स्ट आपके ब्राउज़र में ही प्रोसेस होता है।",
-    copied: "टेक्स्ट सफलतापूर्वक कॉपी हो गया!",
-    copyError: "कॉपी नहीं हो सका। कृपया मैन्युअली कॉपी करें।",
-    downloaded: "टेक्स्ट सफलतापूर्वक डाउनलोड हो गया!",
-    cleared: "टेक्स्ट साफ कर दिया गया।",
-    cleaned: "अतिरिक्त स्पेस हटा दिए गए।",
-    blankRemoved: "खाली लाइनें हटा दी गईं।"
-  },
-
   as: {
-    eyebrow: "আপোনাৰ বহুভাষিক লিখনিৰ কৰ্মক্ষেত্ৰ",
-    heading: "লিখক। সম্পাদনা কৰক। উন্নত কৰক।",
-    subtitle: "অসমীয়া, হিন্দী আৰু ইংৰাজী লিখনিৰ বাবে এটা সহজ আৰু শক্তিশালী টুলকিট।",
-    editorTitle: "লিখনি সম্পাদনা",
-    live: "● লাইভ গণনা",
-    placeholder: "ইয়াত আপোনাৰ অসমীয়া, হিন্দী বা ইংৰাজী লিখনি লিখক অথবা পেষ্ট কৰক...",
-    characters: "আখৰ",
-    words: "শব্দ",
-    sentences: "বাক্য",
-    paragraphs: "অনুচ্ছেদ",
-    toolsTitle: "লিখনিৰ সঁজুলি",
-    uppercase: "বড় আখৰ",
-    lowercase: "সৰু আখৰ",
-    capitalize: "প্ৰথম আখৰ ডাঙৰ",
-    cleanSpaces: "অতিৰিক্ত স্পেচ আঁতৰাওক",
-    removeBlank: "খালী শাৰী আঁতৰাওক",
-    clear: "লিখনি মচি পেলাওক",
-    copy: "কপি কৰক",
-    download: "ডাউনলোড কৰক",
-    aboutTitle: "প্ৰতিজন লিখকৰ বাবে এটা টুলকিট",
-    aboutText: "নিজৰ পছন্দৰ ভাষাত লিখক, লিখনি পৰিষ্কাৰ কৰক আৰু শব্দ তথা আখৰৰ সংখ্যা সহজে জানক। আপোনাৰ লিখনি আপোনাৰ ব্ৰাউজাৰতে থাকে।",
-    disclaimer: "আপোনাৰ লিখনি আপোনাৰ ব্ৰাউজাৰতে প্ৰক্ৰিয়াকৰণ কৰা হয়।",
-    copied: "লিখনি সফলতাৰে কপি কৰা হ'ল!",
-    copyError: "কপি কৰিব পৰা নগ'ল। অনুগ্ৰহ কৰি নিজে কপি কৰক।",
-    downloaded: "লিখনি সফলতাৰে ডাউনলোড কৰা হ'ল!",
-    cleared: "লিখনি মচি পেলোৱা হ'ল।",
-    cleaned: "অতিৰিক্ত স্পেচ আঁতৰোৱা হ'ল।",
-    blankRemoved: "খালী শাৰী আঁতৰোৱা হ'ল।"
+    heading: "অসমীয়া লিখনী সম্পাদক",
+    hint: "ইংৰাজী আখৰেৰে লিখক। Space টিপিলে অসমীয়া আখৰলৈ সলনি হ'ব।",
+    placeholder: "ইয়াত অসমীয়া লিখিবলৈ আৰম্ভ কৰক..."
+  },
+  hi: {
+    heading: "हिन्दी टेक्स्ट एडिटर",
+    hint: "अंग्रेज़ी अक्षरों में लिखें। Space दबाने पर हिन्दी अक्षरों में बदल जाएगा।",
+    placeholder: "यहाँ हिन्दी में लिखना शुरू करें..."
   }
 };
 
-/* Update interface language */
-
-function changeLanguage(language) {
-  const selected = translations[language] || translations.en;
-
-  document.documentElement.lang = language;
-
-  document.querySelectorAll("[data-i18n]").forEach(element => {
-    const key = element.getAttribute("data-i18n");
-
-    if (selected[key]) {
-      element.textContent = selected[key];
-    }
-  });
-
-  textInput.placeholder = selected.placeholder;
-  status.textContent = "";
-
-  localStorage.setItem("assameseToolkitLanguage", language);
-}
+// Language switching
 
 languageSelect.addEventListener("change", () => {
-  changeLanguage(languageSelect.value);
+  currentLanguage = languageSelect.value;
+
+  const settings = languageSettings[currentLanguage];
+
+  editorHeading.textContent = settings.heading;
+  typingHint.textContent = settings.hint;
+  textInput.placeholder = settings.placeholder;
+  textInput.lang = currentLanguage === "as"
+    ? "as"
+    : currentLanguage;
+
+  // Uppercase and lowercase are only for English.
+  const englishMode = currentLanguage === "en";
+
+  [upperBtn, lowerBtn, capitalizeBtn].forEach(button => {
+    button.disabled = !englishMode;
+    button.style.opacity = englishMode ? "1" : "0.4";
+    button.style.cursor = englishMode ? "pointer" : "not-allowed";
+  });
+
+  showStatus(
+    currentLanguage === "en"
+      ? "English typing enabled."
+      : currentLanguage === "as"
+        ? "অসমীয়া টাইপিং সক্ৰিয় হৈছে।"
+        : "हिन्दी टाइपिंग शुरू हो गई है।"
+  );
 });
 
-/* Live text counter */
+// Phonetic typing
+// Converts a completed Roman word when Space or
+// punctuation is pressed.
 
-function updateCounts() {
+textInput.addEventListener("keydown", event => {
+  if (currentLanguage === "en") return;
+
+  if (
+    event.key !== " " &&
+    ![",", ".", "!", "?", ";", ":", "।"].includes(event.key)
+  ) {
+    return;
+  }
+
+  // Do not interfere with keyboard shortcuts.
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+  if (
+    typeof Sanscript === "undefined" ||
+    typeof Sanscript.t !== "function"
+  ) {
+    showStatus("Typing library could not load. Check your internet connection.");
+    return;
+  }
+
+  const start = textInput.selectionStart;
+  const end = textInput.selectionEnd;
+
+  if (start !== end) return;
+
+  const before = textInput.value.slice(0, start);
+  const after = textInput.value.slice(end);
+
+  const match = before.match(/([A-Za-z]+)$/);
+
+  if (!match) return;
+
+  const romanWord = match[1];
+  const wordStart = start - romanWord.length;
+
+  let scheme = currentLanguage === "as"
+    ? "assamese"
+    : "devanagari";
+
+  let convertedWord;
+
+  try {
+    convertedWord = Sanscript.t(
+      romanWord,
+      "itrans",
+      scheme,
+      currentLanguage === "hi"
+        ? { syncope: true }
+        : {}
+    );
+  } catch (error) {
+    console.error("Transliteration error:", error);
+    return;
+  }
+
+  if (!convertedWord) return;
+
+  const punctuation = event.key === " "
+    ? " "
+    : event.key;
+
+  event.preventDefault();
+
+  const updatedBefore =
+    before.slice(0, wordStart) + convertedWord + punctuation;
+
+  textInput.value = updatedBefore + after;
+
+  const newPosition = updatedBefore.length;
+
+  textInput.setSelectionRange(newPosition, newPosition);
+
+  updateCounters();
+});
+
+// Live counters
+
+function updateCounters() {
   const text = textInput.value;
 
-  // Count characters, including spaces and line breaks
-  charactersCount.textContent = Array.from(text).length;
+  const characterCount = [...text].length;
 
-  // Count words separated by whitespace
-  const words = text.trim()
-    ? text.trim().split(/\s+/u).length
+  const trimmed = text.trim();
+
+  const wordCount = trimmed
+    ? trimmed.split(/\s+/u).length
     : 0;
 
-  wordsCount.textContent = words;
-
-  // Count sentences using common punctuation marks
-  const sentences = text.trim()
-    ? text.split(/[.!?।॥！？]+/u)
-        .filter(sentence => sentence.trim().length > 0).length
+  const sentenceCount = trimmed
+    ? (trimmed.match(/[.!?।]+/gu) || []).length || 1
     : 0;
 
-  sentencesCount.textContent = sentences;
+  const paragraphCount = trimmed
+    ? trimmed.split(/\n\s*\n/u).filter(p => p.trim()).length
+    : 0;
 
-  // Count non-empty paragraphs
-  const paragraphs = text.split(/\n+/u)
-    .filter(paragraph => paragraph.trim().length > 0).length;
-
-  paragraphsCount.textContent = paragraphs;
+  charactersEl.textContent = characterCount;
+  wordsEl.textContent = wordCount;
+  sentencesEl.textContent = sentenceCount;
+  paragraphsEl.textContent = paragraphCount;
 }
 
-textInput.addEventListener("input", updateCounts);
+textInput.addEventListener("input", updateCounters);
 
-/* Get current translations */
+// English text transformations
 
-function message(key) {
-  const language = languageSelect.value;
-  return translations[language]?.[key] || translations.en[key];
+function replaceText(newText) {
+  textInput.value = newText;
+  updateCounters();
+  textInput.focus();
 }
 
-/* Uppercase */
-
-document.getElementById("uppercase").addEventListener("click", () => {
-  textInput.value = textInput.value.toUpperCase();
-  updateCounts();
+upperBtn.addEventListener("click", () => {
+  if (currentLanguage !== "en") return;
+  replaceText(textInput.value.toUpperCase());
 });
 
-/* Lowercase */
-
-document.getElementById("lowercase").addEventListener("click", () => {
-  textInput.value = textInput.value.toLowerCase();
-  updateCounts();
+lowerBtn.addEventListener("click", () => {
+  if (currentLanguage !== "en") return;
+  replaceText(textInput.value.toLowerCase());
 });
 
-/* Capitalize English words */
+capitalizeBtn.addEventListener("click", () => {
+  if (currentLanguage !== "en") return;
 
-document.getElementById("capitalize").addEventListener("click", () => {
-  textInput.value = textInput.value.toLowerCase()
-    .replace(/\b[a-z]/g, letter => letter.toUpperCase());
+  const result = textInput.value.toLowerCase().replace(
+    /(^|[.!?]\s+)([a-z])/g,
+    (match, prefix, letter) =>
+      prefix + letter.toUpperCase()
+  );
 
-  updateCounts();
+  replaceText(result);
 });
 
-/* Clean extra spaces */
+// Clean extra spaces
 
 document.getElementById("cleanSpaces").addEventListener("click", () => {
-  textInput.value = textInput.value
+  const cleaned = textInput.value
     .split("\n")
-    .map(line => line.trim().replace(/[ \t]+/g, " "))
-    .join("\n")
-    .trim();
+    .map(line => line.replace(/[ \t]+/g, " ").trim())
+    .join("\n");
 
-  updateCounts();
-  status.textContent = message("cleaned");
+  replaceText(cleaned);
+  showStatus("Extra spaces cleaned.");
 });
 
-/* Remove blank lines */
+// Remove blank lines
 
 document.getElementById("removeBlank").addEventListener("click", () => {
-  textInput.value = textInput.value
+  const cleaned = textInput.value
     .split("\n")
     .filter(line => line.trim() !== "")
     .join("\n");
 
-  updateCounts();
-  status.textContent = message("blankRemoved");
+  replaceText(cleaned);
+  showStatus("Blank lines removed.");
 });
 
-/* Clear text */
+// Clear text
 
 document.getElementById("clearText").addEventListener("click", () => {
-  textInput.value = "";
-  updateCounts();
-  status.textContent = message("cleared");
+  if (!textInput.value) return;
+
+  if (confirm("Are you sure you want to clear all text?")) {
+    replaceText("");
+    showStatus("Text cleared.");
+  }
 });
 
-/* Copy text */
+// Copy text
 
 document.getElementById("copyText").addEventListener("click", async () => {
   const text = textInput.value;
 
-  if (!text) {
-    status.textContent = message("copyError");
+  if (!text.trim()) {
+    showStatus("There is no text to copy.");
     return;
   }
 
   try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-    } else {
-      const temporary = document.createElement("textarea");
-      temporary.value = text;
-      temporary.style.position = "fixed";
-      temporary.style.opacity = "0";
+    await navigator.clipboard.writeText(text);
+    showStatus("Text copied successfully!");
+  } catch (error) {
+    textInput.focus();
+    textInput.select();
 
-      document.body.appendChild(temporary);
-      temporary.select();
-
-      const successful = document.execCommand("copy");
-      temporary.remove();
-
-      if (!successful) {
-        throw new Error("Copy failed");
-      }
+    try {
+      document.execCommand("copy");
+      showStatus("Text copied successfully!");
+    } catch (copyError) {
+      showStatus("Unable to copy. Please select and copy manually.");
     }
 
-    status.textContent = message("copied");
-  } catch (error) {
-    status.textContent = message("copyError");
+    textInput.setSelectionRange(0, 0);
   }
 });
 
-/* Download text */
+// Download text
 
 document.getElementById("downloadText").addEventListener("click", () => {
   const text = textInput.value;
 
-  if (!text) {
-    status.textContent = message("copyError");
+  if (!text.trim()) {
+    showStatus("There is no text to download.");
     return;
   }
 
-  // UTF-8 BOM helps some applications recognise Unicode text
-  const blob = new Blob(["\uFEFF", text], {
-    type: "text/plain;charset=utf-8"
-  });
+  const blob = new Blob(
+    [text],
+    { type: "text/plain;charset=utf-8" }
+  );
 
   const url = URL.createObjectURL(blob);
+
   const link = document.createElement("a");
 
   link.href = url;
-  link.download = "assamese-toolkit-text.txt";
+  link.download = "multilingual-text.txt";
 
   document.body.appendChild(link);
   link.click();
@@ -293,14 +303,21 @@ document.getElementById("downloadText").addEventListener("click", () => {
 
   URL.revokeObjectURL(url);
 
-  status.textContent = message("downloaded");
+  showStatus("Text downloaded successfully!");
 });
 
-/* Initialise application */
+// Status messages
 
-const savedLanguage = localStorage.getItem("assameseToolkitLanguage");
-const initialLanguage = translations[savedLanguage] ? savedLanguage : "en";
+function showStatus(message) {
+  status.textContent = message;
+}
 
-languageSelect.value = initialLanguage;
-changeLanguage(initialLanguage);
-updateCounts();
+// Initial setup
+
+updateCounters();
+
+[upperBtn, lowerBtn, capitalizeBtn].forEach(button => {
+  button.disabled = true;
+  button.style.opacity = "0.4";
+  button.style.cursor = "not-allowed";
+});
