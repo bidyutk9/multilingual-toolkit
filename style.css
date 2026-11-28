@@ -1,7 +1,8 @@
 
 /* =========================================
-   ASSAMESE LANGUAGE TOOLKIT
-   Created by Bidyut | bidyutscreations
+   MULTILINGUAL TOOLKIT
+   Created by Bidyut
+   bidyutscreations
 ========================================= */
 
 :root {
@@ -28,11 +29,9 @@ body {
     "Noto Sans Devanagari", Arial, sans-serif;
   background: var(--background);
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.7;
   min-height: 100vh;
 }
-
-/* Header */
 
 .header {
   width: 100%;
@@ -46,11 +45,10 @@ body {
 }
 
 .logo {
-  font-size: 25px;
+  font-size: 23px;
   font-weight: 800;
   color: var(--primary);
   text-decoration: none;
-  letter-spacing: -0.5px;
 }
 
 .logo span {
@@ -58,24 +56,25 @@ body {
 }
 
 .header select {
-  padding: 10px 14px;
+  padding: 11px 15px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: white;
   color: var(--text);
-  font-size: 14px;
+  font-size: 15px;
+  font-family: inherit;
   cursor: pointer;
   outline: none;
 }
 
-/* Main content */
+.header select:focus {
+  border-color: var(--primary);
+}
 
 main {
   width: min(100% - 32px, 900px);
   margin: 0 auto;
 }
-
-/* Hero */
 
 .hero {
   text-align: center;
@@ -84,7 +83,7 @@ main {
 
 .hero-icon {
   display: inline-block;
-  font-size: 40px;
+  font-size: 42px;
   margin-bottom: 12px;
 }
 
@@ -98,20 +97,17 @@ main {
 
 .hero h1 {
   font-size: clamp(32px, 6vw, 48px);
-  line-height: 1.2;
+  line-height: 1.25;
   font-weight: 800;
   margin-bottom: 15px;
-  letter-spacing: -1px;
 }
 
 .hero > p:last-child {
-  max-width: 600px;
+  max-width: 620px;
   margin: auto;
   color: var(--muted);
   font-size: 16px;
 }
-
-/* Workspace */
 
 .workspace {
   background: var(--surface);
@@ -126,7 +122,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .section-title h2,
@@ -146,11 +142,23 @@ main {
   white-space: nowrap;
 }
 
-/* Text editor */
+/* Typing instructions */
+
+#typingHint {
+  padding: 11px 14px;
+  background: #f3f1ff;
+  border-left: 3px solid var(--primary);
+  border-radius: 7px;
+  color: #6254a8 !important;
+  font-size: 13px !important;
+  margin-bottom: 14px;
+}
+
+/* Main text editor */
 
 #textInput {
   width: 100%;
-  min-height: 260px;
+  min-height: 270px;
   resize: vertical;
   padding: 20px;
   border: 1.5px solid var(--border);
@@ -158,8 +166,8 @@ main {
   background: #fcfcff;
   color: var(--text);
   font-family: inherit;
-  font-size: 17px;
-  line-height: 1.9;
+  font-size: 19px;
+  line-height: 2;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -173,8 +181,6 @@ main {
   color: #aaa9ba;
   font-size: 14px;
 }
-
-/* Statistics */
 
 .stats {
   display: grid;
@@ -204,8 +210,6 @@ main {
   font-size: 12px;
   margin-top: 3px;
 }
-
-/* Text tools */
 
 .tools {
   border-top: 1px solid var(--border);
@@ -240,10 +244,15 @@ button {
   font-weight: 650;
 }
 
-.tool-btn:hover {
+.tool-btn:hover:not(:disabled) {
   background: #efedff;
   border-color: var(--primary);
   transform: translateY(-2px);
+}
+
+.tool-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .tool-btn.danger {
@@ -256,8 +265,6 @@ button {
   background: #ffe8eb;
   border-color: var(--danger);
 }
-
-/* Main action buttons */
 
 .actions {
   display: flex;
@@ -300,17 +307,13 @@ button:active {
   transform: scale(0.98);
 }
 
-/* Status message */
-
 #status {
-  min-height: 24px;
+  min-height: 26px;
   margin-top: 12px;
   color: var(--secondary);
   font-size: 13px;
   text-align: center;
 }
-
-/* Information section */
 
 .info {
   text-align: center;
@@ -322,13 +325,11 @@ button:active {
 }
 
 .info p {
-  max-width: 650px;
+  max-width: 680px;
   margin: auto;
   color: var(--muted);
   font-size: 15px;
 }
-
-/* Footer */
 
 footer {
   padding: 28px 15px;
@@ -349,15 +350,13 @@ footer small {
   margin-top: 5px;
 }
 
-/* Responsive design */
-
 @media (max-width: 650px) {
   .header {
     padding: 13px 18px;
   }
 
   .logo {
-    font-size: 21px;
+    font-size: 19px;
   }
 
   .hero {
@@ -392,8 +391,8 @@ footer small {
   }
 
   #textInput {
-    min-height: 220px;
-    font-size: 16px;
+    min-height: 230px;
+    font-size: 17px;
   }
 
   .section-title h2,
