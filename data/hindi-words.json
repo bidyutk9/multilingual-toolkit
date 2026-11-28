@@ -1,0 +1,28 @@
+
+[
+  {"roman":"mera","word":"मेरा"},
+  {"roman":"mera","word":"मेरी"},
+  {"roman":"mera","word":"मेरे"},
+  {"roman":"main","word":"मैं"},
+  {"roman":"mujhe","word":"मुझे"},
+  {"roman":"tum","word":"तुम"},
+  {"roman":"tumhara","word":"तुम्हारा"},
+  {"roman":"aap","word":"आप"},
+  {"roman":"ham","word":"हम"},
+  {"roman":"hum","word":"हम"},
+  {"roman":"achha","word":"अच्छा"},
+  {"roman":"accha","word":"अच्छा"},
+  {"roman":"pani","word":"पानी"},
+  {"roman":"ghar","word":"घर"},
+  {"roman":"dost","word":"दोस्त"},
+  {"roman":"pyar","word":"प्यार"},
+  {"roman":"zindagi","word":"ज़िंदगी"},
+  {"roman":"khushi","word":"खुशी"},
+  {"roman":"sapna","word":"सपना"},
+  {"roman":"samay","word":"समय"},
+  {"roman":"dhanyavad","word":"धन्यवाद"},
+  {"roman":"namaste","word":"नमस्ते"},
+  {"roman":"kitab","word":"किताब"},
+  {"roman":"sundar","word":"सुंदर"},
+  {"roman":"parivar","word":"परिवार"}
+]
