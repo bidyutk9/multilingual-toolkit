@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free Assamese, Hindi and English text toolkit with word counter, text cleaner and Unicode utilities.">
+  <title>Assamese Language Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="#" class="logo">অসমীয়া <span>Toolkit</span></a>
+  <select id="language" aria-label="Interface language">
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+    <option value="as">অসমীয়া</option>
+  </select>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="hero-icon">✍️</span>
+    <p class="eyebrow" data-i18n="eyebrow">YOUR MULTILINGUAL TEXT WORKSPACE</p>
+    <h1 data-i18n="heading">Write. Edit. Perfect.</h1>
+    <p data-i18n="subtitle">A simple and powerful toolkit for Assamese, Hindi and English text.</p>
+  </section>
+
+  <section class="workspace">
+    <div class="section-title">
+      <h2 data-i18n="editorTitle">Text Editor</h2>
+      <span class="live-label" data-i18n="live">● Live Counter</span>
+    </div>
+
+    <textarea id="textInput" placeholder="Type or paste your Assamese, Hindi or English text here..."></textarea>
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="characters">0</strong>
+        <span data-i18n="characters">Characters</span>
+      </div>
+      <div class="stat">
+        <strong id="words">0</strong>
+        <span data-i18n="words">Words</span>
+      </div>
+      <div class="stat">
+        <strong id="sentences">0</strong>
+        <span data-i18n="sentences">Sentences</span>
+      </div>
+      <div class="stat">
+        <strong id="paragraphs">0</strong>
+        <span data-i18n="paragraphs">Paragraphs</span>
+      </div>
+    </div>
+
+    <div class="tools">
+      <h2 data-i18n="toolsTitle">Text Tools</h2>
+
+      <div class="tool-grid">
+        <button id="uppercase" class="tool-btn">🔠 <span data-i18n="uppercase">UPPERCASE</span></button>
+        <button id="lowercase" class="tool-btn">🔡 <span data-i18n="lowercase">lowercase</span></button>
+        <button id="capitalize" class="tool-btn">📝 <span data-i18n="capitalize">Capitalize</span></button>
+        <button id="cleanSpaces" class="tool-btn">🧹 <span data-i18n="cleanSpaces">Clean Extra Spaces</span></button>
+        <button id="removeBlank" class="tool-btn">📄 <span data-i18n="removeBlank">Remove Blank Lines</span></button>
+        <button id="clearText" class="tool-btn danger">🗑️ <span data-i18n="clear">Clear Text</span></button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="copyText" class="primary-btn">📋 <span data-i18n="copy">Copy Text</span></button>
+      <button id="downloadText" class="secondary-btn">⬇️ <span data-i18n="download">Download Text</span></button>
+    </div>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="info">
+    <h2 data-i18n="aboutTitle">A Toolkit for Every Writer</h2>
+    <p data-i18n="aboutText">Write in your preferred language, clean your text and quickly check your word and character count. Your text stays in your browser.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 <strong>bidyutscreations</strong>. All Rights Reserved.</p>
+  <p>Created with ❤️ by <strong>Bidyut</strong></p>
+  <p>Assamese Language Toolkit</p>
+  <small data-i18n="disclaimer">Your text is processed locally in your browser.</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
