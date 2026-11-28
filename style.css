@@ -1,0 +1,415 @@
+
+/* =========================================
+   ASSAMESE LANGUAGE TOOLKIT
+   Created by Bidyut | bidyutscreations
+========================================= */
+
+:root {
+  --primary: #6254d9;
+  --primary-dark: #4c3fc0;
+  --secondary: #12a89d;
+  --background: #f5f6fc;
+  --surface: #ffffff;
+  --text: #25243a;
+  --muted: #77778b;
+  --border: #e6e6f0;
+  --danger: #df5264;
+  --shadow: 0 12px 35px rgba(45, 42, 100, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Noto Sans", "Noto Sans Assamese",
+    "Noto Sans Devanagari", Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Header */
+
+.header {
+  width: 100%;
+  min-height: 75px;
+  padding: 14px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--primary);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  color: var(--text);
+}
+
+.header select {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Main content */
+
+main {
+  width: min(100% - 32px, 900px);
+  margin: 0 auto;
+}
+
+/* Hero */
+
+.hero {
+  text-align: center;
+  padding: 65px 15px 45px;
+}
+
+.hero-icon {
+  display: inline-block;
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.eyebrow {
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 48px);
+  line-height: 1.2;
+  font-weight: 800;
+  margin-bottom: 15px;
+  letter-spacing: -1px;
+}
+
+.hero > p:last-child {
+  max-width: 600px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* Workspace */
+
+.workspace {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-title h2,
+.tools h2,
+.info h2 {
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.live-label {
+  color: #159b80;
+  background: #e8f8f3;
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Text editor */
+
+#textInput {
+  width: 100%;
+  min-height: 260px;
+  resize: vertical;
+  padding: 20px;
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  background: #fcfcff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1.9;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#textInput:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(98, 84, 217, 0.09);
+}
+
+#textInput::placeholder {
+  color: #aaa9ba;
+  font-size: 14px;
+}
+
+/* Statistics */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 20px 0 30px;
+}
+
+.stat {
+  padding: 16px 8px;
+  text-align: center;
+  background: #f6f5ff;
+  border: 1px solid #eceaff;
+  border-radius: 12px;
+}
+
+.stat strong {
+  display: block;
+  color: var(--primary);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+/* Text tools */
+
+.tools {
+  border-top: 1px solid var(--border);
+  padding-top: 25px;
+}
+
+.tools h2 {
+  margin-bottom: 16px;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s,
+    box-shadow 0.2s;
+}
+
+.tool-btn {
+  min-height: 50px;
+  padding: 12px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fafaff;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.tool-btn:hover {
+  background: #efedff;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.tool-btn.danger {
+  color: var(--danger);
+  background: #fff5f6;
+  border-color: #f8dfe3;
+}
+
+.tool-btn.danger:hover {
+  background: #ffe8eb;
+  border-color: var(--danger);
+}
+
+/* Main action buttons */
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.primary-btn,
+.secondary-btn {
+  flex: 1;
+  min-height: 49px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.primary-btn {
+  color: white;
+  background: var(--primary);
+}
+
+.primary-btn:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 5px 15px rgba(98, 84, 217, 0.2);
+}
+
+.secondary-btn {
+  color: var(--primary);
+  background: #efedff;
+  border: 1px solid #dedaff;
+}
+
+.secondary-btn:hover {
+  background: #e4e0ff;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Status message */
+
+#status {
+  min-height: 24px;
+  margin-top: 12px;
+  color: var(--secondary);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Information section */
+
+.info {
+  text-align: center;
+  padding: 55px 15px;
+}
+
+.info h2 {
+  margin-bottom: 12px;
+}
+
+.info p {
+  max-width: 650px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Footer */
+
+footer {
+  padding: 28px 15px;
+  background: #25243a;
+  color: #e8e7f2;
+  text-align: center;
+  font-size: 13px;
+  line-height: 2;
+}
+
+footer strong {
+  color: white;
+}
+
+footer small {
+  display: block;
+  color: #aaa9ba;
+  margin-top: 5px;
+}
+
+/* Responsive design */
+
+@media (max-width: 650px) {
+  .header {
+    padding: 13px 18px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .hero {
+    padding: 45px 10px 30px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .workspace {
+    padding: 20px 15px;
+    border-radius: 15px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tool-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .tool-btn {
+    font-size: 12px;
+    padding: 10px 6px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  #textInput {
+    min-height: 220px;
+    font-size: 16px;
+  }
+
+  .section-title h2,
+  .tools h2,
+  .info h2 {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 360px) {
+  .section-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+}
