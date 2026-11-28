@@ -1,0 +1,28 @@
+
+[
+  {"roman":"mur","word":"মোৰ"},
+  {"roman":"mur","word":"মুৰ"},
+  {"roman":"mur","word":"মূৰ"},
+  {"roman":"moi","word":"মই"},
+  {"roman":"tumi","word":"তুমি"},
+  {"roman":"apuni","word":"আপুনি"},
+  {"roman":"ami","word":"আমি"},
+  {"roman":"amar","word":"আমাৰ"},
+  {"roman":"bhal","word":"ভাল"},
+  {"roman":"bhalpao","word":"ভালপাওঁ"},
+  {"roman":"axom","word":"অসম"},
+  {"roman":"axomiya","word":"অসমীয়া"},
+  {"roman":"namaskar","word":"নমস্কাৰ"},
+  {"roman":"dhonyobad","word":"ধন্যবাদ"},
+  {"roman":"pani","word":"পানী"},
+  {"roman":"ghor","word":"ঘৰ"},
+  {"roman":"manuh","word":"মানুহ"},
+  {"roman":"morom","word":"মৰম"},
+  {"roman":"xopun","word":"সপোন"},
+  {"roman":"jibon","word":"জীৱন"},
+  {"roman":"prithibi","word":"পৃথিৱী"},
+  {"roman":"bondhu","word":"বন্ধু"},
+  {"roman":"kitap","word":"কিতাপ"},
+  {"roman":"xomoy","word":"সময়"},
+  {"roman":"dhunia","word":"ধুনীয়া"}
+]
