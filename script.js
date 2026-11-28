@@ -42,7 +42,6 @@ const languageSettings = {
 };
 
 // Language switching
-
 languageSelect.addEventListener("change", () => {
   currentLanguage = languageSelect.value;
 
@@ -74,8 +73,7 @@ languageSelect.addEventListener("change", () => {
 });
 
 // Phonetic typing
-// Converts a completed Roman word when Space or
-// punctuation is pressed.
+// Converts a completed Roman word when Space or punctuation is pressed.
 
 textInput.addEventListener("keydown", event => {
   if (currentLanguage === "en") return;
@@ -113,7 +111,7 @@ textInput.addEventListener("keydown", event => {
   const romanWord = match[1];
   const wordStart = start - romanWord.length;
 
-  let scheme = currentLanguage === "as"
+  const scheme = currentLanguage === "as"
     ? "assamese"
     : "devanagari";
 
@@ -154,7 +152,6 @@ textInput.addEventListener("keydown", event => {
 });
 
 // Live counters
-
 function updateCounters() {
   const text = textInput.value;
 
@@ -183,7 +180,6 @@ function updateCounters() {
 textInput.addEventListener("input", updateCounters);
 
 // English text transformations
-
 function replaceText(newText) {
   textInput.value = newText;
   updateCounters();
@@ -213,7 +209,6 @@ capitalizeBtn.addEventListener("click", () => {
 });
 
 // Clean extra spaces
-
 document.getElementById("cleanSpaces").addEventListener("click", () => {
   const cleaned = textInput.value
     .split("\n")
@@ -225,7 +220,6 @@ document.getElementById("cleanSpaces").addEventListener("click", () => {
 });
 
 // Remove blank lines
-
 document.getElementById("removeBlank").addEventListener("click", () => {
   const cleaned = textInput.value
     .split("\n")
@@ -237,7 +231,6 @@ document.getElementById("removeBlank").addEventListener("click", () => {
 });
 
 // Clear text
-
 document.getElementById("clearText").addEventListener("click", () => {
   if (!textInput.value) return;
 
@@ -248,7 +241,6 @@ document.getElementById("clearText").addEventListener("click", () => {
 });
 
 // Copy text
-
 document.getElementById("copyText").addEventListener("click", async () => {
   const text = textInput.value;
 
@@ -276,7 +268,6 @@ document.getElementById("copyText").addEventListener("click", async () => {
 });
 
 // Download text
-
 document.getElementById("downloadText").addEventListener("click", () => {
   const text = textInput.value;
 
@@ -307,13 +298,11 @@ document.getElementById("downloadText").addEventListener("click", () => {
 });
 
 // Status messages
-
 function showStatus(message) {
   status.textContent = message;
 }
 
 // Initial setup
-
 updateCounters();
 
 [upperBtn, lowerBtn, capitalizeBtn].forEach(button => {
