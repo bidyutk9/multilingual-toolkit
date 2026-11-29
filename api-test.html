@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XOBDO API Test - Multilingual Toolkit</title>
+    <title>XOBDO Word Database Test</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -21,6 +21,7 @@
 
         button {
             padding: 12px 20px;
+            margin: 5px 5px 5px 0;
             border: 0;
             border-radius: 8px;
             background: #5546d8;
@@ -40,29 +41,21 @@
 </head>
 <body>
 
-    <h1>XOBDO API Connection Test</h1>
+    <h1>XOBDO Word Database Test</h1>
 
-    <p>
-        This page checks whether the Multilingual Toolkit
-        can retrieve Assamese words from XOBDO.
-    </p>
+    <p>Test different XOBDO dictionary endpoints.</p>
 
-    <button id="testButton">Test API Connection</button>
+    <button onclick="testRecent()">Test Recent Words</button>
+    <button onclick="testDictionary()">Test Dictionary</button>
+    <button onclick="testAlphabetical()">Test Alphabetical Words</button>
 
-    <pre id="result">Click the button to test the connection.</pre>
+    <pre id="result">Select a test above.</pre>
 
     <script>
-        const button = document.getElementById("testButton");
         const result = document.getElementById("result");
 
-        button.addEventListener("click", async () => {
-
+        async function testAPI(url, label) {
             result.textContent = "Connecting to XOBDO...";
-
-            const url =
-                "https://xobdo.org/api/wordsalpha.php" +
-                "?start=" + encodeURIComponent("অ") +
-                "&l=2&lim=20";
 
             try {
                 const response = await fetch(url);
@@ -74,17 +67,37 @@
                 const data = await response.json();
 
                 result.textContent =
-                    "CONNECTION SUCCESSFUL\n\n" +
+                    label + "\n\n" +
                     JSON.stringify(data, null, 2);
 
             } catch (error) {
-
                 result.textContent =
-                    "CONNECTION FAILED\n\n" +
-                    error.message +
-                    "\n\nThe API may be unavailable or may not allow browser requests.";
+                    "CONNECTION FAILED\n\n" + error.message;
             }
-        });
+        }
+
+        function testRecent() {
+            testAPI(
+                "https://xobdo.org/api/words_recent.php?limit=20",
+                "RECENT WORDS TEST"
+            );
+        }
+
+        function testDictionary() {
+            testAPI(
+                "https://xobdo.org/api/dic.php?w=" +
+                encodeURIComponent("নমস্কাৰ") + "&l=2",
+                "DICTIONARY LOOKUP TEST"
+            );
+        }
+
+        function testAlphabetical() {
+            testAPI(
+                "https://xobdo.org/api/wordsalpha.php?start=" +
+                encodeURIComponent("অ") + "&l=2&lim=20",
+                "ALPHABETICAL WORDS TEST"
+            );
+        }
     </script>
 
 </body>
