@@ -31,174 +31,103 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* -------------------------------------
        2. STARTER WORD DATABASES
-       These work even if JSON files fail.
     ------------------------------------- */
 
     const starterAssamese = [
-        { roman: "mur", word: "মোৰ" },
-        { roman: "mur", word: "মুৰ" },
-        { roman: "mur", word: "মূৰ" },
-        { roman: "moi", word: "মই" },
-        { roman: "tumi", word: "তুমি" },
-        { roman: "apuni", word: "আপুনি" },
-        { roman: "ami", word: "আমি" },
-        { roman: "amar", word: "আমাৰ" },
-        { roman: "bhal", word: "ভাল" },
-        { roman: "bhalpao", word: "ভালপাওঁ" },
-        { roman: "axom", word: "অসম" },
-        { roman: "axomiya", word: "অসমীয়া" },
-        { roman: "namaskar", word: "নমস্কাৰ" },
-        { roman: "dhonyobad", word: "ধন্যবাদ" },
-        { roman: "pani", word: "পানী" },
-        { roman: "ghor", word: "ঘৰ" },
-        { roman: "manuh", word: "মানুহ" },
-        { roman: "morom", word: "মৰম" },
-        { roman: "xopun", word: "সপোন" },
-        { roman: "jibon", word: "জীৱন" },
-        { roman: "prithibi", word: "পৃথিৱী" },
-        { roman: "bondhu", word: "বন্ধু" },
-        { roman: "kitap", word: "কিতাপ" },
-        { roman: "xomoy", word: "সময়" },
-        { roman: "dhunia", word: "ধুনীয়া" }
+        { roman: "mur", word: "মোৰ" }, { roman: "mur", word: "মুৰ" },
+        { roman: "moi", word: "মই" }, { roman: "tumi", word: "তুমি" },
+        { roman: "apuni", word: "আপুনি" }, { roman: "ami", word: "আমি" },
+        { roman: "amar", word: "আমাৰ" }, { roman: "bhal", word: "ভাল" },
+        { roman: "axom", word: "অসম" }, { roman: "axomiya", word: "অসমীয়া" },
+        { roman: "namaskar", word: "নমস্কাৰ" }, { roman: "dhonyobad", word: "ধন্যবাদ" },
+        { roman: "pani", word: "পানী" }, { roman: "ghor", word: "ঘৰ" },
+        { roman: "manuh", word: "মানুহ" }, { roman: "morom", word: "মৰম" },
+        { roman: "xopun", word: "সপোন" }, { roman: "jibon", word: "জীৱন" },
+        { roman: "bondhu", word: "বন্ধু" }, { roman: "xomoy", word: "সময়" }
     ];
 
     const starterHindi = [
-        { roman: "mera", word: "मेरा" },
-        { roman: "mera", word: "मेरी" },
-        { roman: "mera", word: "मेरे" },
-        { roman: "main", word: "मैं" },
-        { roman: "mujhe", word: "मुझे" },
-        { roman: "tum", word: "तुम" },
-        { roman: "tumhara", word: "तुम्हारा" },
-        { roman: "aap", word: "आप" },
-        { roman: "ham", word: "हम" },
-        { roman: "hum", word: "हम" },
-        { roman: "achha", word: "अच्छा" },
-        { roman: "accha", word: "अच्छा" },
-        { roman: "pani", word: "पानी" },
-        { roman: "ghar", word: "घर" },
-        { roman: "dost", word: "दोस्त" },
-        { roman: "pyar", word: "प्यार" },
-        { roman: "zindagi", word: "ज़िंदगी" },
-        { roman: "khushi", word: "खुशी" },
-        { roman: "sapna", word: "सपना" },
-        { roman: "samay", word: "समय" },
-        { roman: "dhanyavad", word: "धन्यवाद" },
-        { roman: "namaste", word: "नमस्ते" },
-        { roman: "kitab", word: "किताब" },
-        { roman: "sundar", word: "सुंदर" },
-        { roman: "parivar", word: "परिवार" }
+        { roman: "mera", word: "मेरा" }, { roman: "mera", word: "मेरी" },
+        { roman: "mera", word: "मेरे" }, { roman: "main", word: "मैं" },
+        { roman: "mujhe", word: "मुझे" }, { roman: "tum", word: "तुम" },
+        { roman: "aap", word: "आप" }, { roman: "hum", word: "हम" },
+        { roman: "achha", word: "अच्छा" }, { roman: "pani", word: "पानी" },
+        { roman: "ghar", word: "घर" }, { roman: "dost", word: "दोस्त" },
+        { roman: "pyar", word: "प्यार" }, { roman: "zindagi", word: "ज़िंदगी" },
+        { roman: "namaste", word: "नमस्ते" }, { roman: "kitab", word: "किताब" }
     ];
 
     let assameseWords = [...starterAssamese];
     let hindiWords = [...starterHindi];
+    let englishWords = [];
+    let databaseReady = false;
 
-    /* -------------------------------------
-       3. LOAD JSON WORD DATABASES
-    ------------------------------------- */
-
-    function romanizeNativeWord(word, language) {
-        if (typeof Sanscript === "undefined" || typeof Sanscript.t !== "function") {
-            return "";
-        }
-
+    function romanizeNativeWord(word, scheme) {
+        if (typeof Sanscript === "undefined" || typeof Sanscript.t !== "function") return "";
         try {
-            const sourceScheme = language === "as" ? "assamese" : "devanagari";
-            return Sanscript.t(word, sourceScheme, "itrans")
-                .toLowerCase()
-                .replace(/[^a-z]/g, "");
-        } catch (error) {
-            console.warn("Could not romanize dictionary word:", word, error);
-            return "";
-        }
+            return Sanscript.t(word, scheme, "itrans")
+                .toLowerCase().replace(/[^a-z]+/g, "");
+        } catch (_) { return ""; }
     }
 
-    function cleanDatabase(data, language) {
-        if (!Array.isArray(data)) return [];
-
-        const cleaned = [];
-
-        for (const item of data) {
-            // Assamese source file is a plain array of native-script strings.
-            if (typeof item === "string") {
-                const word = item.trim();
-                if (!word) continue;
-                if (language === "as" && !/[\u0980-\u09FF]/.test(word)) continue;
-                const roman = romanizeNativeWord(word, language);
-                if (roman) cleaned.push({ roman, word });
-                continue;
-            }
-
-            // Hindi source file contains roman/native-script objects.
-            if (item && typeof item.roman === "string" &&
-                typeof item.word === "string") {
-                const roman = item.roman.trim().toLowerCase();
-                const word = item.word.trim();
-                if (roman && word) {
-                    cleaned.push({
-                        roman,
-                        word,
-                        frequency: Number(item.frequency) || 0
-                    });
-                }
-            }
-        }
-
-        // Remove duplicate roman/native pairs and sort for fast prefix lookup.
-        const unique = new Map();
-        for (const item of cleaned) {
+    function mergeEntries(primary, additional) {
+        const seen = new Set();
+        return [...primary, ...additional].filter(item => {
             const key = item.roman + "\u0000" + item.word;
-            const previous = unique.get(key);
-            if (!previous || (item.frequency || 0) > (previous.frequency || 0)) {
-                unique.set(key, item);
-            }
-        }
-
-        return Array.from(unique.values()).sort((a, b) =>
-            a.roman.localeCompare(b.roman) ||
-            (b.frequency || 0) - (a.frequency || 0) ||
-            a.word.localeCompare(b.word)
-        );
+            if (!item.roman || !item.word || seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        });
     }
 
     async function loadWordDatabases() {
+        const loadJson = async path => {
+            const response = await fetch(path);
+            if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+            return response.json();
+        };
+
         try {
-            const [assameseResponse, hindiResponse] = await Promise.all([
-                fetch("./data/assamese-words.json"),
-                fetch("./data/hindi-words.json")
+            const [asData, hiData, enData] = await Promise.all([
+                loadJson("./data/assamese-words.json"),
+                loadJson("./data/hindi-words.json"),
+                loadJson("./data/english-words.json")
             ]);
 
-            if (!assameseResponse.ok) {
-                throw new Error("Assamese database could not be loaded.");
-            }
-            if (!hindiResponse.ok) {
-                throw new Error("Hindi database could not be loaded.");
-            }
+            const asEntries = Array.isArray(asData) ? asData.map(item => {
+                if (typeof item === "string") {
+                    const word = item.trim();
+                    return { roman: romanizeNativeWord(word, "assamese"), word };
+                }
+                return item && typeof item.word === "string"
+                    ? { roman: String(item.roman || romanizeNativeWord(item.word, "assamese")).toLowerCase(), word: item.word.trim() }
+                    : null;
+            }).filter(Boolean) : [];
 
-            const [assameseData, hindiData] = await Promise.all([
-                assameseResponse.json(),
-                hindiResponse.json()
-            ]);
+            const hiEntries = Array.isArray(hiData) ? hiData.map(item => {
+                if (typeof item === "string") return { roman: romanizeNativeWord(item.trim(), "devanagari"), word: item.trim() };
+                return item && typeof item.word === "string"
+                    ? { roman: String(item.roman || "").toLowerCase(), word: item.word.trim() }
+                    : null;
+            }).filter(Boolean) : [];
 
-            const loadedAssamese = cleanDatabase(assameseData, "as");
-            const loadedHindi = cleanDatabase(hindiData, "hi");
+            assameseWords = mergeEntries(starterAssamese, asEntries);
+            hindiWords = mergeEntries(starterHindi, hiEntries);
+            englishWords = [...new Set((Array.isArray(enData) ? enData : [])
+                .filter(word => typeof word === "string" && /^[a-zA-Z][a-zA-Z'-]*$/.test(word))
+                .map(word => word.trim()))];
+            databaseReady = true;
 
-            if (loadedAssamese.length) assameseWords = loadedAssamese;
-            if (loadedHindi.length) hindiWords = loadedHindi;
-
-            console.info("Assamese searchable entries:", assameseWords.length);
-            console.info("Hindi searchable entries:", hindiWords.length);
-
-            showStatus(
-                "Dictionaries loaded: " +
-                assameseWords.length.toLocaleString() +
-                " Assamese entries · " +
-                hindiWords.length.toLocaleString() +
-                " Hindi entries"
-            );
+            console.info("Loaded dictionaries:", {
+                Assamese: assameseWords.length,
+                Hindi: hindiWords.length,
+                English: englishWords.length
+            });
+            showStatus("Word collections loaded successfully");
+            showSuggestions();
         } catch (error) {
-            console.error("Dictionary loading error:", error);
-            showStatus("Dictionary loading failed. Please refresh the page.");
+            console.error("Dictionary loading failed:", error);
+            showStatus("Some word collections could not be loaded");
         }
     }
 
@@ -285,11 +214,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function getCurrentDatabase() {
         const language = getLanguage();
-
         if (language === "as") return assameseWords;
         if (language === "hi") return hindiWords;
-
-        return [];
+        return englishWords;
     }
 
     function getTransliterationScheme() {
@@ -307,7 +234,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const cursor = textInput.selectionStart;
         const beforeCursor = textInput.value.slice(0, cursor);
 
-        const match = beforeCursor.match(/[a-zA-Z]+$/);
+        const match = beforeCursor.match(/[a-zA-Z\u0980-\u09FF\u0900-\u097F]+$/);
 
         if (!match) return null;
 
@@ -335,48 +262,40 @@ document.addEventListener("DOMContentLoaded", () => {
     ------------------------------------- */
 
     function showSuggestions() {
-        const language = getLanguage();
-
-        if (language === "en") {
-            hideSuggestions();
-            return;
-        }
-
         const currentWord = getCurrentRomanWord();
-
         if (!currentWord || currentWord.word.length < 1) {
             hideSuggestions();
             return;
         }
 
+        const language = getLanguage();
         const searchWord = currentWord.word.toLowerCase();
         const database = getCurrentDatabase();
+        let matches = [];
 
-        // Binary-search the sorted dictionary instead of scanning every entry.
-        let low = 0;
-        let high = database.length;
-
-        while (low < high) {
-            const mid = (low + high) >>> 1;
-            if (database[mid].roman < searchWord) low = mid + 1;
-            else high = mid;
+        if (language === "en") {
+            matches = database.filter(word => word.toLowerCase().startsWith(searchWord))
+                .slice(0, 8).map(word => ({ roman: word, word }));
+        } else {
+            // Also support users typing directly in the native script.
+            const isNativeInput = /[^\x00-\x7F]/.test(searchWord);
+            matches = database.filter(item => isNativeInput
+                ? item.word.startsWith(currentWord.word)
+                : item.roman.startsWith(searchWord)
+            ).slice(0, 8);
         }
 
         const uniqueMatches = [];
         const seen = new Set();
-
-        for (let i = low; i < database.length && uniqueMatches.length < 8; i++) {
-            const item = database[i];
-            if (!item.roman.startsWith(searchWord)) break;
+        matches.forEach(item => {
             if (!seen.has(item.word)) {
                 seen.add(item.word);
                 uniqueMatches.push(item);
             }
-        }
+        });
 
         currentSuggestions = uniqueMatches;
         selectedSuggestion = -1;
-
         suggestionBox.innerHTML = "";
 
         if (!currentSuggestions.length) {
@@ -386,7 +305,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         currentSuggestions.forEach((item, index) => {
             const button = document.createElement("button");
-
             button.type = "button";
             button.className = "suggestion-item";
             button.setAttribute("role", "option");
@@ -394,22 +312,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const wordText = document.createElement("span");
             wordText.textContent = item.word;
-
-            const romanText = document.createElement("span");
-            romanText.className = "suggestion-roman";
-            romanText.textContent = item.roman;
-
             button.appendChild(wordText);
-            button.appendChild(romanText);
+
+            if (language !== "en" && item.roman) {
+                const romanText = document.createElement("span");
+                romanText.className = "suggestion-roman";
+                romanText.textContent = item.roman;
+                button.appendChild(romanText);
+            }
 
             button.addEventListener("mousedown", event => {
                 event.preventDefault();
                 chooseSuggestion(index, "");
             });
-
             suggestionBox.appendChild(button);
         });
-
         suggestionBox.hidden = false;
     }
 
