@@ -97,65 +97,108 @@ document.addEventListener("DOMContentLoaded", () => {
        3. LOAD JSON WORD DATABASES
     ------------------------------------- */
 
-    function cleanDatabase(data) {
+    function romanizeNativeWord(word, language) {
+        if (typeof Sanscript === "undefined" || typeof Sanscript.t !== "function") {
+            return "";
+        }
+
+        try {
+            const sourceScheme = language === "as" ? "assamese" : "devanagari";
+            return Sanscript.t(word, sourceScheme, "itrans")
+                .toLowerCase()
+                .replace(/[^a-z]/g, "");
+        } catch (error) {
+            console.warn("Could not romanize dictionary word:", word, error);
+            return "";
+        }
+    }
+
+    function cleanDatabase(data, language) {
         if (!Array.isArray(data)) return [];
 
-        return data
-            .filter(item =>
-                item &&
-                typeof item.roman === "string" &&
-                typeof item.word === "string"
-            )
-            .map(item => ({
-                roman: item.roman.trim().toLowerCase(),
-                word: item.word.trim()
-            }))
-            .filter(item => item.roman && item.word);
+        const cleaned = [];
+
+        for (const item of data) {
+            // Assamese source file is a plain array of native-script strings.
+            if (typeof item === "string") {
+                const word = item.trim();
+                if (!word) continue;
+                if (language === "as" && !/[\u0980-\u09FF]/.test(word)) continue;
+                const roman = romanizeNativeWord(word, language);
+                if (roman) cleaned.push({ roman, word });
+                continue;
+            }
+
+            // Hindi source file contains roman/native-script objects.
+            if (item && typeof item.roman === "string" &&
+                typeof item.word === "string") {
+                const roman = item.roman.trim().toLowerCase();
+                const word = item.word.trim();
+                if (roman && word) {
+                    cleaned.push({
+                        roman,
+                        word,
+                        frequency: Number(item.frequency) || 0
+                    });
+                }
+            }
+        }
+
+        // Remove duplicate roman/native pairs and sort for fast prefix lookup.
+        const unique = new Map();
+        for (const item of cleaned) {
+            const key = item.roman + "\u0000" + item.word;
+            const previous = unique.get(key);
+            if (!previous || (item.frequency || 0) > (previous.frequency || 0)) {
+                unique.set(key, item);
+            }
+        }
+
+        return Array.from(unique.values()).sort((a, b) =>
+            a.roman.localeCompare(b.roman) ||
+            (b.frequency || 0) - (a.frequency || 0) ||
+            a.word.localeCompare(b.word)
+        );
     }
 
     async function loadWordDatabases() {
         try {
-            const [assameseResponse, hindiResponse] =
-                await Promise.all([
-                    fetch("./data/assamese-words.json"),
-                    fetch("./data/hindi-words.json")
-                ]);
+            const [assameseResponse, hindiResponse] = await Promise.all([
+                fetch("./data/assamese-words.json"),
+                fetch("./data/hindi-words.json")
+            ]);
 
-            if (assameseResponse.ok) {
-                const data = await assameseResponse.json();
-                const loaded = cleanDatabase(data);
-
-                if (loaded.length) {
-                    assameseWords = loaded;
-                }
+            if (!assameseResponse.ok) {
+                throw new Error("Assamese database could not be loaded.");
+            }
+            if (!hindiResponse.ok) {
+                throw new Error("Hindi database could not be loaded.");
             }
 
-            if (hindiResponse.ok) {
-                const data = await hindiResponse.json();
-                const loaded = cleanDatabase(data);
+            const [assameseData, hindiData] = await Promise.all([
+                assameseResponse.json(),
+                hindiResponse.json()
+            ]);
 
-                if (loaded.length) {
-                    hindiWords = loaded;
-                }
-            }
+            const loadedAssamese = cleanDatabase(assameseData, "as");
+            const loadedHindi = cleanDatabase(hindiData, "hi");
 
-            console.log(
-                "Assamese database:",
-                assameseWords.length,
-                "words"
+            if (loadedAssamese.length) assameseWords = loadedAssamese;
+            if (loadedHindi.length) hindiWords = loadedHindi;
+
+            console.info("Assamese searchable entries:", assameseWords.length);
+            console.info("Hindi searchable entries:", hindiWords.length);
+
+            showStatus(
+                "Dictionaries loaded: " +
+                assameseWords.length.toLocaleString() +
+                " Assamese entries · " +
+                hindiWords.length.toLocaleString() +
+                " Hindi entries"
             );
-
-            console.log(
-                "Hindi database:",
-                hindiWords.length,
-                "words"
-            );
-
         } catch (error) {
-            console.warn(
-                "Using built-in word suggestions:",
-                error.message
-            );
+            console.error("Dictionary loading error:", error);
+            showStatus("Dictionary loading failed. Please refresh the page.");
         }
     }
 
@@ -309,22 +352,29 @@ document.addEventListener("DOMContentLoaded", () => {
         const searchWord = currentWord.word.toLowerCase();
         const database = getCurrentDatabase();
 
-        const matches = database.filter(item =>
-            item.roman.startsWith(searchWord)
-        );
+        // Binary-search the sorted dictionary instead of scanning every entry.
+        let low = 0;
+        let high = database.length;
 
-        // Remove duplicate native-script results.
+        while (low < high) {
+            const mid = (low + high) >>> 1;
+            if (database[mid].roman < searchWord) low = mid + 1;
+            else high = mid;
+        }
+
         const uniqueMatches = [];
         const seen = new Set();
 
-        matches.forEach(item => {
+        for (let i = low; i < database.length && uniqueMatches.length < 8; i++) {
+            const item = database[i];
+            if (!item.roman.startsWith(searchWord)) break;
             if (!seen.has(item.word)) {
                 seen.add(item.word);
                 uniqueMatches.push(item);
             }
-        });
+        }
 
-        currentSuggestions = uniqueMatches.slice(0, 8);
+        currentSuggestions = uniqueMatches;
         selectedSuggestion = -1;
 
         suggestionBox.innerHTML = "";
