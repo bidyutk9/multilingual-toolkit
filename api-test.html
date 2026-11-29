@@ -2,145 +2,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assamese Live Suggestion API Test</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 850px;
-            margin: 40px auto;
-            padding: 20px;
-            background: #f5f5fa;
-            color: #25243a;
-        }
-
-        h1 { color: #5546d8; }
-
-        input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 13px;
-            margin: 12px 0;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 17px;
-        }
-
-        button {
-            padding: 12px 20px;
-            border: 0;
-            border-radius: 8px;
-            background: #5546d8;
-            color: white;
-            cursor: pointer;
-        }
-
-        pre {
-            margin-top: 20px;
-            padding: 16px;
-            border-radius: 8px;
-            background: white;
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-        }
-
-        .suggestion {
-            padding: 10px;
-            margin: 5px 0;
-            background: white;
-            border-radius: 7px;
-            font-size: 19px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOBDO Assamese Word Collector</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 20px;
+    background: #f5f5fa;
+    color: #25243a;
+}
+h1 { color: #5546d8; }
+button {
+    padding: 12px 18px;
+    margin: 5px 5px 5px 0;
+    border: 0;
+    border-radius: 8px;
+    background: #5546d8;
+    color: white;
+    cursor: pointer;
+}
+input {
+    padding: 10px;
+    width: 100px;
+    margin: 10px 0;
+}
+pre {
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+</style>
 </head>
-
 <body>
 
-    <h1>Assamese Suggestion API Test</h1>
+<h1>XOBDO Assamese Word Collector</h1>
 
-    <p>
-        Enter a Roman Assamese word to test live suggestions.
-    </p>
+<p>
+Fetch recent words from XOBDO and extract Assamese entries.
+</p>
 
-    <input
-        id="searchWord"
-        type="text"
-        value="mur"
-        placeholder="Type mur, moi, axomiya..."
-    >
+<label for="limit">Number of recent records:</label>
+<input id="limit" type="number" value="500" min="1" max="1000">
 
-    <button id="testButton">Test Suggestions</button>
+<br>
 
-    <h3>Suggestions</h3>
-    <div id="suggestions">Waiting for test...</div>
+<button id="fetchButton">Fetch Assamese Words</button>
+<button id="downloadButton" disabled>Download JSON</button>
 
-    <h3>API Response</h3>
-    <pre id="result">No request yet.</pre>
+<h3>Collection status</h3>
+<pre id="status">Ready to fetch.</pre>
 
-    <script>
-        const searchWord = document.getElementById("searchWord");
-        const suggestions = document.getElementById("suggestions");
-        const result = document.getElementById("result");
+<h3>Preview</h3>
+<pre id="preview">No words collected yet.</pre>
 
-        async function testSuggestions() {
-            const query = searchWord.value.trim();
+<script>
+let assameseWords = [];
 
-            if (!query) {
-                result.textContent = "Please enter a word.";
-                return;
-            }
+const statusBox = document.getElementById("status");
+const previewBox = document.getElementById("preview");
+const downloadButton = document.getElementById("downloadButton");
 
-            suggestions.innerHTML = "Loading...";
-            result.textContent = "Connecting to AxomiyaGPT...";
+document.getElementById("fetchButton").addEventListener("click", fetchWords);
 
-            const url =
-                "https://dictionary.axomiyagpt.com/api/suggest?q=" +
-                encodeURIComponent(query) +
-                "&limit=10";
+async function fetchWords() {
+    const limit = Math.min(
+        1000,
+        Math.max(1, Number(document.getElementById("limit").value) || 500)
+    );
 
-            try {
-                const response = await fetch(url);
+    statusBox.textContent = "Connecting to XOBDO...";
+    previewBox.textContent = "";
+    downloadButton.disabled = true;
 
-                if (!response.ok) {
-                    throw new Error("HTTP error: " + response.status);
-                }
+    try {
+        const url =
+            "https://xobdo.org/api/words_recent.php?limit=" + limit;
 
-                const data = await response.json();
+        const response = await fetch(url);
 
-                result.textContent = JSON.stringify(data, null, 2);
-
-                suggestions.innerHTML = "";
-
-                if (
-                    !data.suggestions ||
-                    data.suggestions.length === 0
-                ) {
-                    suggestions.textContent = "No suggestions found.";
-                    return;
-                }
-
-                data.suggestions.forEach(item => {
-                    const div = document.createElement("div");
-                    div.className = "suggestion";
-                    div.textContent =
-                        item.term + " (" + (item.roman || "No Romanisation") + ")";
-
-                    suggestions.appendChild(div);
-                });
-
-            } catch (error) {
-                suggestions.textContent = "API request failed.";
-
-                result.textContent =
-                    "ERROR: " + error.message;
-            }
+        if (!response.ok) {
+            throw new Error("HTTP error: " + response.status);
         }
 
-        document.getElementById("testButton")
-            .addEventListener("click", testSuggestions);
-    </script>
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("Unexpected response format.");
+        }
+
+        // Keep only Assamese entries.
+        const filtered = data.filter(item =>
+            String(item.lang || "").toLowerCase() === "assamese" &&
+            typeof item.word === "string" &&
+            item.word.trim()
+        );
+
+        // Remove duplicate native-script words.
+        const unique = new Map();
+
+        filtered.forEach(item => {
+            const word = item.word.trim();
+
+            if (!unique.has(word)) {
+                unique.set(word, {
+                    word: word,
+                    wordID: item.wrdID || null,
+                    language: "Assamese"
+                });
+            }
+        });
+
+        assameseWords = Array.from(unique.values());
+
+        statusBox.textContent =
+            "API connection successful.\n\n" +
+            "Total records received: " + data.length + "\n" +
+            "Assamese records: " + filtered.length + "\n" +
+            "Unique Assamese words: " + assameseWords.length;
+
+        previewBox.textContent =
+            JSON.stringify(assameseWords.slice(0, 30), null, 2);
+
+        downloadButton.disabled = assameseWords.length === 0;
+
+    } catch (error) {
+        statusBox.textContent =
+            "ERROR: " + error.message +
+            "\n\nPlease try again later.";
+    }
+}
+
+downloadButton.addEventListener("click", () => {
+    const blob = new Blob(
+        [JSON.stringify(assameseWords, null, 2)],
+        { type: "application/json;charset=utf-8" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "assamese-xobdo-words.json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+});
+</script>
 
 </body>
 </html>
