@@ -626,6 +626,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const language = getLanguage();
 
+           // Enable case conversion only for English.
+    const caseButtonsEnabled = language === "en";
+
+    ["uppercase", "lowercase", "capitalize"].forEach(id => {
+        const button = document.getElementById(id);
+        if (button) {
+            button.disabled = !caseButtonsEnabled;
+            button.setAttribute("aria-disabled", String(!caseButtonsEnabled));
+        }
+    });
+
         if (editorHeading) {
             if (language === "as") {
                 editorHeading.textContent = "অসমীয়া লিখক";
