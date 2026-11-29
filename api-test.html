@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XOBDO API Test - Multilingual Toolkit</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5fa;
+            color: #25243a;
+        }
+
+        h1 {
+            color: #5546d8;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 8px;
+            background: #5546d8;
+            color: white;
+            cursor: pointer;
+        }
+
+        pre {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 8px;
+            background: white;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>XOBDO API Connection Test</h1>
+
+    <p>
+        This page checks whether the Multilingual Toolkit
+        can retrieve Assamese words from XOBDO.
+    </p>
+
+    <button id="testButton">Test API Connection</button>
+
+    <pre id="result">Click the button to test the connection.</pre>
+
+    <script>
+        const button = document.getElementById("testButton");
+        const result = document.getElementById("result");
+
+        button.addEventListener("click", async () => {
+
+            result.textContent = "Connecting to XOBDO...";
+
+            const url =
+                "https://xobdo.org/api/wordsalpha.php" +
+                "?start=" + encodeURIComponent("অ") +
+                "&l=2&lim=20";
+
+            try {
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error("HTTP error: " + response.status);
+                }
+
+                const data = await response.json();
+
+                result.textContent =
+                    "CONNECTION SUCCESSFUL\n\n" +
+                    JSON.stringify(data, null, 2);
+
+            } catch (error) {
+
+                result.textContent =
+                    "CONNECTION FAILED\n\n" +
+                    error.message +
+                    "\n\nThe API may be unavailable or may not allow browser requests.";
+            }
+        });
+    </script>
+
+</body>
+</html>
