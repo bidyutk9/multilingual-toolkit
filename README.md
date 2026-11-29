@@ -21,3 +21,15 @@ Serve this folder using a local web server (for example `python -m http.server 8
 
 ## Attribution
 Assamese and English vocabulary data: XOBDO.org. Please retain the source attribution and follow the permission and usage terms received from XOBDO.org.
+
+
+## Dropdown autocomplete fixes (V3)
+
+- Assamese word suggestions now use Bengali-script Sanscript transliteration as a fallback because the library may not provide an `assamese` scheme.
+- Hand-checked Assamese Roman aliases (including `morom` → `মৰম`, `axom` → `অসম`) are prioritized.
+- English autocomplete uses case-insensitive prefix matching and prioritizes exact matches.
+- Suggestion dropdown visibility is explicitly managed for more reliable rendering.
+- Hindi transliteration dictionary is retained.
+
+### Deploy
+Replace the repository files with the contents of this folder, keeping the `data/` directory at the repository root. After deployment, hard-refresh the page (Ctrl+Shift+R) to avoid cached JavaScript.

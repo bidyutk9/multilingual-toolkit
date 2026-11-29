@@ -65,8 +65,22 @@ document.addEventListener("DOMContentLoaded", () => {
     function romanizeNativeWord(word, scheme) {
         if (typeof Sanscript === "undefined" || typeof Sanscript.t !== "function") return "";
         try {
-            return Sanscript.t(word, scheme, "itrans")
-                .toLowerCase().replace(/[^a-z]+/g, "");
+            // Sanscript does not expose a separate Assamese source scheme in all builds.
+            // Assamese shares the Bengali script for transliteration; apply common
+            // Assamese letter equivalents before generating the Roman search key.
+            const sourceScheme = scheme === "assamese" ? "bengali" : scheme;
+            let roman = Sanscript.t(word, sourceScheme, "itrans").toLowerCase();
+            if (scheme === "assamese") {
+                roman = roman.replace(/^x/g, "x")
+                    .replace(/\u09f0/g, "r")   // ৰ
+                    .replace(/\u09f1/g, "w");  // ৱ
+            }
+            return roman
+                .replace(/[ā]/g, "aa").replace(/[ī]/g, "ii")
+                .replace(/[ū]/g, "uu").replace(/[ṃṁ]/g, "m")
+                .replace(/\u0307/g, "")
+                .replace(/[^a-z]+/g, "")
+                .replace(/a$/, "");
         } catch (_) { return ""; }
     }
 
@@ -111,7 +125,17 @@ document.addEventListener("DOMContentLoaded", () => {
                     : null;
             }).filter(Boolean) : [];
 
-            assameseWords = mergeEntries(starterAssamese, asEntries);
+            // Keep hand-checked everyday Assamese Roman spellings first; generated
+            // transliterations supplement them rather than replacing them.
+            const assameseAliases = [
+                { roman: "morom", word: "মৰম" }, { roman: "axom", word: "অসম" },
+                { roman: "axomiya", word: "অসমীয়া" }, { roman: "xomoy", word: "সময়" },
+                { roman: "xopun", word: "সপোন" }, { roman: "bhal", word: "ভাল" },
+                { roman: "moi", word: "মই" }, { roman: "tumi", word: "তুমি" },
+                { roman: "mur", word: "মোৰ" }, { roman: "pani", word: "পানী" },
+                { roman: "ghor", word: "ঘৰ" }, { roman: "manuh", word: "মানুহ" }
+            ];
+            assameseWords = mergeEntries([...assameseAliases, ...starterAssamese], asEntries);
             hindiWords = mergeEntries(starterHindi, hiEntries);
             englishWords = [...new Set((Array.isArray(enData) ? enData : [])
                 .filter(word => typeof word === "string" && /^[a-zA-Z][a-zA-Z'-]*$/.test(word))
@@ -140,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!suggestionBox) {
         suggestionBox = document.createElement("div");
         suggestionBox.id = "suggestions";
-        suggestionBox.className = "suggestions";
+        suggestionBox.className = "suggestions suggestions-box";
         suggestionBox.setAttribute("role", "listbox");
         suggestionBox.setAttribute("aria-label", "Word suggestions");
         suggestionBox.hidden = true;
@@ -231,7 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ------------------------------------- */
 
     function getCurrentRomanWord() {
-        const cursor = textInput.selectionStart;
+        const cursor = Number.isInteger(textInput.selectionStart) ? textInput.selectionStart : textInput.value.length;
         const beforeCursor = textInput.value.slice(0, cursor);
 
         const match = beforeCursor.match(/[a-zA-Z\u0980-\u09FF\u0900-\u097F]+$/);
@@ -251,6 +275,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function hideSuggestions() {
         suggestionBox.hidden = true;
+        suggestionBox.style.display = "none";
         suggestionBox.innerHTML = "";
 
         currentSuggestions = [];
@@ -274,7 +299,12 @@ document.addEventListener("DOMContentLoaded", () => {
         let matches = [];
 
         if (language === "en") {
-            matches = database.filter(word => word.toLowerCase().startsWith(searchWord))
+            matches = database
+                .filter(word => typeof word === "string" && word.toLowerCase().startsWith(searchWord))
+                .sort((a, b) => {
+                    const al = a.toLowerCase(), bl = b.toLowerCase();
+                    return (al === searchWord ? -1 : 0) - (bl === searchWord ? -1 : 0) || al.localeCompare(bl);
+                })
                 .slice(0, 8).map(word => ({ roman: word, word }));
         } else {
             // Also support users typing directly in the native script.
@@ -328,6 +358,8 @@ document.addEventListener("DOMContentLoaded", () => {
             suggestionBox.appendChild(button);
         });
         suggestionBox.hidden = false;
+        suggestionBox.style.display = "block";
+        suggestionBox.setAttribute("aria-live", "polite");
     }
 
     /* -------------------------------------
