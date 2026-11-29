@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XOBDO Word Database Test</title>
+    <title>Assamese Live Suggestion API Test</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -15,13 +16,20 @@
             color: #25243a;
         }
 
-        h1 {
-            color: #5546d8;
+        h1 { color: #5546d8; }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 17px;
         }
 
         button {
             padding: 12px 20px;
-            margin: 5px 5px 5px 0;
             border: 0;
             border-radius: 8px;
             background: #5546d8;
@@ -37,25 +45,60 @@
             white-space: pre-wrap;
             overflow-wrap: anywhere;
         }
+
+        .suggestion {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 7px;
+            font-size: 19px;
+        }
     </style>
 </head>
+
 <body>
 
-    <h1>XOBDO Word Database Test</h1>
+    <h1>Assamese Suggestion API Test</h1>
 
-    <p>Test different XOBDO dictionary endpoints.</p>
+    <p>
+        Enter a Roman Assamese word to test live suggestions.
+    </p>
 
-    <button onclick="testRecent()">Test Recent Words</button>
-    <button onclick="testDictionary()">Test Dictionary</button>
-    <button onclick="testAlphabetical()">Test Alphabetical Words</button>
+    <input
+        id="searchWord"
+        type="text"
+        value="mur"
+        placeholder="Type mur, moi, axomiya..."
+    >
 
-    <pre id="result">Select a test above.</pre>
+    <button id="testButton">Test Suggestions</button>
+
+    <h3>Suggestions</h3>
+    <div id="suggestions">Waiting for test...</div>
+
+    <h3>API Response</h3>
+    <pre id="result">No request yet.</pre>
 
     <script>
+        const searchWord = document.getElementById("searchWord");
+        const suggestions = document.getElementById("suggestions");
         const result = document.getElementById("result");
 
-        async function testAPI(url, label) {
-            result.textContent = "Connecting to XOBDO...";
+        async function testSuggestions() {
+            const query = searchWord.value.trim();
+
+            if (!query) {
+                result.textContent = "Please enter a word.";
+                return;
+            }
+
+            suggestions.innerHTML = "Loading...";
+            result.textContent = "Connecting to AxomiyaGPT...";
+
+            const url =
+                "https://dictionary.axomiyagpt.com/api/suggest?q=" +
+                encodeURIComponent(query) +
+                "&limit=10";
 
             try {
                 const response = await fetch(url);
@@ -66,38 +109,37 @@
 
                 const data = await response.json();
 
-                result.textContent =
-                    label + "\n\n" +
-                    JSON.stringify(data, null, 2);
+                result.textContent = JSON.stringify(data, null, 2);
+
+                suggestions.innerHTML = "";
+
+                if (
+                    !data.suggestions ||
+                    data.suggestions.length === 0
+                ) {
+                    suggestions.textContent = "No suggestions found.";
+                    return;
+                }
+
+                data.suggestions.forEach(item => {
+                    const div = document.createElement("div");
+                    div.className = "suggestion";
+                    div.textContent =
+                        item.term + " (" + (item.roman || "No Romanisation") + ")";
+
+                    suggestions.appendChild(div);
+                });
 
             } catch (error) {
+                suggestions.textContent = "API request failed.";
+
                 result.textContent =
-                    "CONNECTION FAILED\n\n" + error.message;
+                    "ERROR: " + error.message;
             }
         }
 
-        function testRecent() {
-            testAPI(
-                "https://xobdo.org/api/words_recent.php?limit=20",
-                "RECENT WORDS TEST"
-            );
-        }
-
-        function testDictionary() {
-            testAPI(
-                "https://xobdo.org/api/dic.php?w=" +
-                encodeURIComponent("নমস্কাৰ") + "&l=2",
-                "DICTIONARY LOOKUP TEST"
-            );
-        }
-
-        function testAlphabetical() {
-            testAPI(
-                "https://xobdo.org/api/wordsalpha.php?start=" +
-                encodeURIComponent("অ") + "&l=2&lim=20",
-                "ALPHABETICAL WORDS TEST"
-            );
-        }
+        document.getElementById("testButton")
+            .addEventListener("click", testSuggestions);
     </script>
 
 </body>
